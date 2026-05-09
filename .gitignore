@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.venv/
+offline_wheels/
+
+# build outputs
+frontend/dist/
+frontend/release/
+build/
+*.spec
+
+# runtime data
+uploads/*
+!uploads/.gitkeep
+datasets/*
+!datasets/.gitkeep
+
+# packaged binaries
+backend/backend.exe
+
+# logs/cache
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# env
+.env

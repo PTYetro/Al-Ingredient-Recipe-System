@@ -1,0 +1,78 @@
+{
+  "name": "yolo-recipe-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://127.0.0.1:5173 && electron . --dev\"",
+    "electron:preview": "npm run build && electron .",
+    "build": "vite build",
+    "desktop:build": "npm run build && electron-builder",
+    "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.yolo.recipe.system",
+    "productName": "智能食材菜谱系统",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../backend",
+        "to": "backend"
+      },
+      {
+        "from": "../data",
+        "to": "data"
+      },
+      {
+        "from": "../weights",
+        "to": "weights"
+      },
+      {
+        "from": "../uploads",
+        "to": "uploads"
+      },
+      {
+        "from": "../datasets",
+        "to": "datasets"
+      },
+      {
+        "from": "../logo.ico",
+        "to": "logo.ico"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "../logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.6.7",
+    "echarts": "^5.5.0",
+    "element-plus": "^2.6.3",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "concurrently": "^9.2.1",
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1",
+    "vite": "^5.2.0",
+    "wait-on": "^9.0.5"
+  }
+}
